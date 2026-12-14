@@ -14,14 +14,10 @@ if ifCheck:
     condition = re.search(">",data)
     value = re.search("[<>] (-?[0-9]+)",data)
     if condition:
-        if acc > int(value.group(1)):
-            #execute program
-        else:
+        if not acc > int(value.group(1)):
             return acc
     else:
-        if acc < int(value.group(1)):
-            #execute program
-        else:
+        if not acc < int(value.group(1)):
             return acc
 #execute program
 
