@@ -7,15 +7,12 @@ def calculateNext(data,acc):
     if ifCheck:
         condition = re.search(">",data)
         value = re.search("[<>] (-?[0-9]+)",data)
-        print(acc)
-        print(type(acc))
         if condition:
             if not (acc > int(value.group(1))):
                 return acc
         else:
             if not (acc < int(value.group(1))):
                 return acc
-
     opperator = re.search("(acc)? [-+] (acc)?", data)
     value = re.search("[-+] (-?[0-9]+)", data)
     if value:
@@ -24,24 +21,25 @@ def calculateNext(data,acc):
         value = re.search("(-?[0-9]+) [-+]", data)
         val = int(value.group(1))
     match opperator.group():
-        case "+ acc":
+        case " + acc":
             return acc + val
-        case "acc +":
+        case "acc + ":
             return acc + val
-        case "acc -":
+        case "acc - ":
             return acc - val
-        case "- acc":
+        case " - acc":
             return val - acc
+        case _:
+            print("Error")
 
 
-"""
 file = open("day11-input")
 rows = []
 for line in file:
     rows.append(line.rstrip('\n'))
 file.close()
-"""
 
+"""
 #Test
 rows = [
 "acc = acc + 48 if acc < 460",
@@ -57,11 +55,10 @@ rows = [
 "acc = 4769 - acc if acc < 2385",
 "acc = acc + -359"
 ]
+"""
 
 acc = 2026
 for data in rows:
-    print(data)
-    print(acc)
     acc = calculateNext(data,acc)
 
 print(acc)
