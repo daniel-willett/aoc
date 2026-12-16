@@ -56,16 +56,19 @@ func solve(rows []string) int{
 		//Find max frequency & associated value in frequencyArr
 		highest := 0
 		associatedVal := frequencyArr[0][0]
+		indexOfHighest := 0
 		for i:=0; i<len(frequencyArr); i++{
 			if highest<frequencyArr[i][1]{
 				highest = frequencyArr[i][1]
 				associatedVal = frequencyArr[i][0]
+				indexOfHighest = i
 			}
 		}
+		fmt.Println(associatedVal)
 		runningTotal *= associatedVal
 
 		//Remove the highest from the array
-		frequencyArr = append(frequencyArr[:highest], frequencyArr[highest+1:]...)
+		frequencyArr = append(frequencyArr[:indexOfHighest], frequencyArr[indexOfHighest+1:]...)
 	}
 	return runningTotal
 }
@@ -81,13 +84,8 @@ func main(){
 	rows := common.Split(input, "\n")
 	rows = rows[:len(rows)-1] //There's a trailing "" we need to get rid of
 	//----This is how we'll be extracting the input----
-	//fmt.Println(rows)
 
-	fmt.Printf("%T\n",rows)
+	result := solve(rows)
 
-	commonList := solve(rows)
-
-	fmt.Println(commonList)
-
-
+	fmt.Println(result)
 }
