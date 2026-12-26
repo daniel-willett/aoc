@@ -71,6 +71,7 @@ for pattern in rows:
         arr = product(coloursSeen,repeat=length)
         result = []
         for c in arr:
+            #print(c)
             result.append(''.join(c))
         for guess in result:
             paddedGuess = padding(guess)
